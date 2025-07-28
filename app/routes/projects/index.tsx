@@ -2,6 +2,7 @@ import type { Route } from './+types/index';
 import type { Project } from '~/types';
 import { useState } from 'react';
 import ProjectCard from '~/components/project-card';
+import Pagination from '~/components/Pagination';
 
 export async function loader({
   request,
@@ -53,7 +54,11 @@ function ProjectsPage({ loaderData }: Route.ComponentProps) {
           <ProjectCard key={project.id} project={project} />
         ))}
       </div>
-      {totalPages > 1 && renderPagination()}
+      <Pagination
+        totalPages={totalPages}
+        currentPage={currentPage}
+        onPageChange={setCurrentPage}
+      />
     </>
   );
 }
