@@ -1,6 +1,7 @@
 import type { Route } from './+types/index';
 import FeaturedProjects from '~/components/FeaturedProjects';
 import type { Project } from '~/types';
+import AboutPreview from '~/components/about-preview';
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -26,6 +27,7 @@ function HomePage({ loaderData }: Route.ComponentProps) {
   return (
     <>
       <FeaturedProjects projects={projects} count={2} />
+      <AboutPreview />
     </>
   );
 }
