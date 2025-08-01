@@ -1,6 +1,11 @@
 import type { Route } from './+types/index';
 import FeaturedProjects from '~/components/FeaturedProjects';
-import type { Project, StrapiResponse, StrapiProject } from '~/types';
+import type {
+  Project,
+  StrapiResponse,
+  StrapiProject,
+  StrapiPost,
+} from '~/types';
 import AboutPreview from '~/components/about-preview';
 import type { Post } from '~/types';
 
@@ -24,7 +29,11 @@ export async function loader({
         import.meta.env.VITE_API_URL
       }/projexts?filters[featured][$eq]=true&populate=*`
     ),
-    fetch(new URL('/posts-meta.json', url)),
+    fetch(
+      `${
+        import.meta.env.VITE_API_URL
+      }/posts?sort[0]=date:desc&pagination[limit]=3&populate=image`
+    ),
   ]);
 
   if (!projectRes.ok || !postRes.ok) {
@@ -32,7 +41,7 @@ export async function loader({
   }
 
   const projectsJson: StrapiResponse<StrapiProject> = await projectRes.json();
-  const postsJson = await postRes.json();
+  const postsJson: StrapiResponse<StrapiPost> = await postRes.json();
 
   const projects = projectsJson.data.map((item: any) => ({
     id: item.id,
@@ -48,7 +57,18 @@ export async function loader({
     featured: item.featured,
   }));
 
-  return { projects, posts: postsJson };
+  const posts = postsJson.data.map((item) => ({
+    id: item.id,
+    slug: item.slug,
+    title: item.title,
+    excerpt: item.excerpt,
+    date: item.date,
+    image: item.image?.url
+      ? `${import.meta.env.VITE_STRAPI_URL}${item.image.url}`
+      : '/images/no-image.png',
+  }));
+
+  return { projects, posts };
 }
 
 function HomePage({ loaderData }: Route.ComponentProps) {
