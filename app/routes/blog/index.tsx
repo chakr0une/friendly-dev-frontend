@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import type { Route } from './+types/index';
-import type { PostMeta, StrapiResponse, StrapiPost } from '~/types';
+import type { Post, StrapiResponse, StrapiPost } from '~/types';
 import PostCard from '~/components/PostCard';
 import Pagination from '~/components/Pagination';
 import PostFilter from '~/components/PostFilter';
 
 export async function loader({
   request,
-}: Route.LoaderArgs): Promise<{ posts: PostMeta[] }> {
+}: Route.LoaderArgs): Promise<{ posts: Post[] }> {
   const res = await fetch(
     `${import.meta.env.VITE_API_URL}/posts?populate=image&sort=date:desc`
   );
@@ -38,7 +38,7 @@ function BlogPage({ loaderData }: Route.ComponentProps) {
   const [currentPage, setCurrentPage] = useState(1);
   const postsPerPage = 10;
 
-  const { posts } = loaderData as { posts: PostMeta[] };
+  const { posts } = loaderData as { posts: Post[] };
 
   const filteredPosts = posts.filter((post) => {
     const query = searchQuery.toLowerCase();
