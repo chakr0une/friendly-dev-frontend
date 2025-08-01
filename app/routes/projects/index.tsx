@@ -1,5 +1,5 @@
 import type { Route } from './+types/index';
-import type { Project } from '~/types';
+import type { Project, StrapiProject, StrapiResponse } from '~/types';
 import { useState } from 'react';
 import ProjectCard from '~/components/project-card';
 import Pagination from '~/components/Pagination';
@@ -16,7 +16,7 @@ export async function loader({
     throw new Error('Failed to fetch projects');
   }
 
-  const json = await res.json();
+  const json: StrapiResponse<StrapiProject> = await res.json();
 
   const projects = json.data.map((item) => ({
     id: item.id,
